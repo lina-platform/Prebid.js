@@ -131,6 +131,17 @@ variable is unset. The total budget is capped at 5000ms, then 200ms is reserved
 once for network and SSP processing. The remainder is sent to ADEx as `tmax`.
 Explicit budgets of 200ms or less are rejected.
 
+## Timeout
+
+The adapter forwards Prebid Core's `bidderRequest.timeout` as `timeoutMs`.
+LINA uses this request budget first. If it is absent or null, the SSP uses
+`BID_DEFAULT_TMAX_MS`, or 1000ms when that environment variable is unset.
+The total budget is capped at 5000ms, then 200ms is reserved once for network
+and SSP processing. The remainder is sent to ADEx as `tmax`. Explicit budgets
+of 200ms or less are rejected. SDK requests follow the same policy using their
+OpenRTB `tmax` as the client budget. Prebid's `ortb2.tmax` is not a replacement
+for `timeoutMs`.
+
 # Test Parameters
 
 Use the following IDs with the test Ad Unit examples below. All four
